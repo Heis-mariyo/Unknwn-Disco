@@ -1,54 +1,138 @@
-import React from "react";
-import Link from "next/link";
-import { MusicIcon, PenIcon, PaintIcon, MasksIcon } from "./Icons";
+'use client';
 
-// --- 3. "WHO WE WORK WITH" COMPONENT ---
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+import { STUDIO_EASE } from '@/components/animatons/MotionPrimitives';
+
 const WorkWith = () => {
-  const cards = [
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+
+  const disciplines = [
     {
-      icon: <MusicIcon />,
-      title: "MUSICIANS & PRODUCERS",
-      desc: "Amplify your sound and reach audiences worldwide.",
+      num: '01',
+      title: 'MUSICIANS & PRODUCERS',
+      tag: 'SOUND // AUDIO ARCHIVE',
+      desc: 'Amplify your sound, craft visual worlds around your releases, and reach audiences worldwide without compromising your sonic identity.',
+      deliverable: 'Sonic Branding • Release Campaigns • Press Kits',
     },
     {
-      icon: <PenIcon />,
-      title: "WRITERS & POETS",
-      desc: "Share your words with readers who need to hear them.",
+      num: '02',
+      title: 'WRITERS & POETS',
+      tag: 'WORD // LITERATURE',
+      desc: 'Share your words with readers who need to hear them through independent editorial publishing, spoken-word showcases, and storytelling.',
+      deliverable: 'Editorial Features • Book Launches • Spoken Word',
     },
     {
-      icon: <PaintIcon />,
-      title: "PAINTERS & VISUAL ARTISTS",
-      desc: "Showcase your art to collectors and enthusiasts.",
+      num: '03',
+      title: 'PAINTERS & VISUAL ARTISTS',
+      tag: 'FORM // EXHIBITION',
+      desc: 'Showcase your art to collectors, curators, and cultural enthusiasts in curated digital spaces designed like contemporary galleries.',
+      deliverable: 'Digital Exhibitions • Collector Outreach • Catalogs',
     },
     {
-      icon: <MasksIcon />,
-      title: "PERFORMERS & CREATIVE TALENT",
-      desc: "Build your presence and captivate your audience.",
+      num: '04',
+      title: 'PERFORMERS & TALENT',
+      tag: 'STAGE // MOTION',
+      desc: 'Build your presence, document your live craft, and captivate audiences well beyond the physical venue.',
+      deliverable: 'Stage Documentation • Tour Identity • Booking Visibility',
     },
   ];
 
+  const active = disciplines[activeIdx];
+
   return (
-    <section className="py-24 px-[6%] text-center">
-      <h2 className="text-5xl font-extrabold mb-16 -tracking-wide">
-        WHO WE{" "}
-        <span className="bg-gradient-to-r from-un-purple to-un-blue bg-clip-text text-transparent">
-          WORK WITH
-        </span>
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        {cards.map((card, index) => (
-          <div
-            key={card.title}
-            className="bg-un-bg-card p-8 rounded-2xl border border-un-border text-left transition-all duration-300 hover:-translate-y-1 hover:border-un-purple hover:shadow-2xl hover:shadow-un-purple/10  hover:text-un-purple-light hover:scale-[1.03] hover:animate-blink opacity-0 animate-fadeInUp"
-            style={{ animationDelay: `${(index + 1) * 0.1}s` }}
-          >
-            <div className="w-16 h-16 rounded-full bg-un-purple-bg border border-un-purple-border flex items-center justify-center mb-6">
-              {card.icon}
-            </div>
-            <h3 className="text-xl font-bold mb-2.5">{card.title}</h3>
-            <p className="text-un-text-gray leading-relaxed">{card.desc}</p>
+    <section className="py-24 px-[5%] border-b border-un-border bg-un-bg">
+      <div className="max-w-[1440px] mx-auto">
+        <div className="flex items-center justify-between mb-12 font-mono text-xs tracking-widest uppercase">
+          <span className="text-un-teal">01 // WHO WE WORK WITH</span>
+          <span className="text-un-text-gray hidden sm:inline">
+            SELECT A DISCIPLINE
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* LEFT: Giant Typographic Selector (No Cards) */}
+          <div className="lg:col-span-7 divide-y divide-un-border border-y border-un-border">
+            {disciplines.map((item, index) => {
+              const isSelected = activeIdx === index;
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onMouseEnter={() => setActiveIdx(index)}
+                  onClick={() => setActiveIdx(index)}
+                  className="w-full text-left py-6 flex items-baseline justify-between gap-6 group transition-colors"
+                >
+                  <div className="flex items-baseline gap-5">
+                    <span
+                      className={`font-mono text-xs ${
+                        isSelected ? 'text-un-teal' : 'text-un-text-gray'
+                      }`}
+                    >
+                      {item.num}
+                    </span>
+                    <span
+                      className={`font-poster text-3xl sm:text-5xl tracking-wide transition-colors duration-200 ${
+                        isSelected
+                          ? 'text-un-purple-light'
+                          : 'text-white/70 group-hover:text-white'
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+                  </div>
+                  <span
+                    className={`font-mono text-xs transition-transform duration-200 ${
+                      isSelected
+                        ? 'text-un-teal translate-x-0'
+                        : 'text-un-text-gray -translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0'
+                    }`}
+                  >
+                    ACTIVE
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        ))}
+
+          {/* RIGHT: Live Editorial Specification Panel */}
+          <div className="lg:col-span-5 lg:pl-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.num}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25, ease: STUDIO_EASE }}
+                className="border-l-2 border-un-teal pl-6 py-2 space-y-6"
+              >
+                <span className="font-mono text-xs tracking-widest text-un-purple-light block">
+                  {active.tag}
+                </span>
+                <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-white leading-snug">
+                  {active.desc}
+                </h3>
+                <div className="pt-4 border-t border-un-border">
+                  <span className="font-mono text-[10px] tracking-widest text-un-text-gray block mb-2">
+                    FOCUS AREAS
+                  </span>
+                  <p className="font-mono text-xs text-un-teal">
+                    {active.deliverable}
+                  </p>
+                </div>
+                <div className="pt-2">
+                  <Link
+                    href="/creators"
+                    className="font-mono text-xs font-bold tracking-widest uppercase text-white hover:text-un-teal transition-colors"
+                  >
+                    [ VIEW {active.title.split(' ')[0]} ROSTER ]
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );

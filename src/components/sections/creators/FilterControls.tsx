@@ -1,45 +1,80 @@
-import React from "react";
-import { MusicIcon, PenIcon, PaintIcon, MasksIcon } from "./CreatorIcons";
+'use client';
 
-// --- 2a. Filter Buttons (No changes) ---
+import React from 'react';
+import allCreators from './AllCreators';
+
 const FilterControls = ({
   activeFilter,
   setActiveFilter,
+  viewMode,
+  setViewMode,
 }: {
   activeFilter: string;
   setActiveFilter: (filter: string) => void;
+  viewMode: 'lookbook' | 'index';
+  setViewMode: (mode: 'lookbook' | 'index') => void;
 }) => {
   const filters = [
-    { label: 'ALL CREATORS', value: 'ALL', icon: null },
-    { label: 'MUSIC', value: 'MUSIC', icon: <MusicIcon /> },
-    { label: 'WRITING', value: 'WRITING', icon: <PenIcon /> },
-    { label: 'VISUAL ART', value: 'VISUAL', icon: <PaintIcon /> },
-    { label: 'PERFORMANCE', value: 'PERFORMANCE', icon: <MasksIcon /> },
+    { label: 'ALL', value: 'ALL' },
+    { label: 'MUSIC', value: 'MUSIC' },
+    { label: 'WRITING', value: 'WRITING' },
+    { label: 'VISUAL ART', value: 'VISUAL' },
+    { label: 'PERFORMANCE', value: 'PERFORMANCE' },
   ];
 
+  const getCount = (val: string) =>
+    val === 'ALL'
+      ? allCreators.length
+      : allCreators.filter((c) => c.category === val).length;
+
   return (
-    <div className="flex flex-wrap gap-4 justify-center mb-16">
-      {filters.map((filter) => {
-        const isActive = activeFilter === filter.value;
-        return (
-          <button
-            key={filter.value}
-            onClick={() => setActiveFilter(filter.value)}
-            className={`
-              px-6 py-3 text-sm font-bold rounded-full transition-all duration-300
-              flex items-center gap-2.5
-              ${
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-8 border-b border-un-border mb-12">
+      {/* Category Filters */}
+      <div className="flex flex-wrap gap-2">
+        {filters.map((filter) => {
+          const isActive = activeFilter === filter.value;
+          return (
+            <button
+              key={filter.value}
+              type="button"
+              onClick={() => setActiveFilter(filter.value)}
+              className={`px-4 py-2 font-mono text-xs tracking-widest uppercase border transition-colors duration-150 ${
                 isActive
-                  ? 'bg-transparent border-2 border-un-border-ghost text-un-text-gray hover:text-white hover:bg-gradient-to-r from-un-purple to-un-blue hover:scale-[1.03] hover:shadow-md hover:shadow-un-purple/20'
-                  : 'bg-transparent border-2 border-un-border-ghost text-un-text-gray hover:text-white hover:bg-gradient-to-r from-un-purple to-un-blue hover:scale-[1.03] hover:shadow-md hover:shadow-un-purple/20'
-              }
-            `}
-          >
-            {filter.icon}
-            {filter.label}
-          </button>
-        );
-      })}
+                  ? 'bg-un-purple border-un-purple text-white font-bold'
+                  : 'bg-transparent border-un-border text-un-text-gray hover:text-white hover:border-un-border-ghost'
+              }`}
+            >
+              {filter.label} ({String(getCount(filter.value)).padStart(2, '0')})
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Lookbook / Archive Index View Toggle */}
+      <div className="inline-flex border border-un-border self-start md:self-auto">
+        <button
+          type="button"
+          onClick={() => setViewMode('lookbook')}
+          className={`px-4 py-2 font-mono text-[11px] tracking-widest uppercase transition-colors ${
+            viewMode === 'lookbook'
+              ? 'bg-un-teal text-un-bg font-bold'
+              : 'bg-un-bg text-un-text-gray hover:text-white'
+          }`}
+        >
+          LOOKBOOK
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewMode('index')}
+          className={`px-4 py-2 font-mono text-[11px] tracking-widest uppercase border-l border-un-border transition-colors ${
+            viewMode === 'index'
+              ? 'bg-un-teal text-un-bg font-bold'
+              : 'bg-un-bg text-un-text-gray hover:text-white'
+          }`}
+        >
+          ARCHIVE INDEX
+        </button>
+      </div>
     </div>
   );
 };

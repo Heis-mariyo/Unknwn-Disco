@@ -1,21 +1,14 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-// Import our new shared components
-import { Header, FloatingButtons } from '../components/Header' 
+import { Header, FloatingButtons } from '../components/Header'
 import { Footer } from '../components/Footer'
-// Import the component you just made
-
-
-const inter = Inter({ 
-  subsets: ['latin'],
-  variable: '--font-inter', 
-  weight: ['400', '700', '800']
-})
+import Cursor from '../components/animatons/Cursor'
+import { MotionProvider } from '../components/animatons/MotionPrimitives'
 
 export const metadata: Metadata = {
-  title: 'UNKNWN DISCO',
-  description: 'We build visibility for the unseen.',
+  title: 'UNKNWN DISCO — Cultural Archive & Independent Collective',
+  description:
+    'An independent creative collective, music zine, and exhibition space amplifying musicians, visual artists, writers, and performers.',
 }
 
 export default function RootLayout({
@@ -25,13 +18,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-inter bg-un-bg text-white`}>
-        <Header />
-        <main>
-          {children}
-        </main>
-        <Footer />
-        <FloatingButtons />
+      <body className="font-sans bg-un-bg text-white relative min-h-screen">
+        <MotionProvider>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-[60] bg-noise opacity-60"
+          />
+          <Cursor />
+          <Header />
+          <main className="relative z-10">{children}</main>
+          <Footer />
+          <FloatingButtons />
+        </MotionProvider>
       </body>
     </html>
   )

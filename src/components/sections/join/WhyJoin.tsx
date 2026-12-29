@@ -1,61 +1,69 @@
-import React from "react";
-import { motion } from "framer-motion";
+'use client';
 
-// --- 3. WHY JOIN SECTION ---
+import React from 'react';
+import { motion } from 'framer-motion';
+import { STUDIO_EASE } from '@/components/animatons/MotionPrimitives';
+
 const WhyJoin = () => {
   const items = [
-    { title: "GLOBAL EXPOSURE", desc: "Reach audiences worldwide through our strategic marketing and PR initiatives." },
-    { title: "BRAND DEVELOPMENT", desc: "Work with our team to craft a unique visual and narrative identity that sets you apart." },
-    { title: "CREATIVE COMMUNITY", desc: "Connect with other creators, collaborate on projects, and grow together in a supportive environment." }
-  ]
-
-  // Animation variants for Framer Motion
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1 // Each child animates 0.1s after the previous
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } }
-  }
+    {
+      num: '01',
+      title: 'GLOBAL EXPOSURE',
+      desc: 'Reach audiences worldwide through our strategic marketing and PR initiatives.',
+    },
+    {
+      num: '02',
+      title: 'BRAND DEVELOPMENT',
+      desc: 'Work with our team to craft a unique visual and narrative identity that sets you apart.',
+    },
+    {
+      num: '03',
+      title: 'CREATIVE COMMUNITY',
+      desc: 'Connect with other creators, collaborate on projects, and grow together in a supportive environment.',
+    },
+  ];
 
   return (
-    <motion.section 
-      className="py-24 px-[6%] text-center"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={containerVariants} // Container for stagger animation
-    >
-      <motion.h2 
-        className="text-4xl md:text-5xl font-extrabold mb-16"
-        variants={itemVariants} // The title animates in first
-      >
-        <span className="text-white">WHY JOIN</span>{' '}
-        <span className="bg-gradient-to-r from-un-purple to-un-blue bg-clip-text text-transparent">
-          UNKNWN DISCO
+    <section className="py-20 px-[5%] border-t border-un-border bg-un-bg">
+      <div className="max-w-[1440px] mx-auto">
+        <span className="font-mono text-xs uppercase tracking-widest text-un-teal block mb-3">
+          02 // BENEFITS
         </span>
-      </motion.h2>
+        <h2 className="font-poster text-5xl sm:text-6xl text-white mb-14">
+          WHY JOIN <span className="text-un-purple-light">UNKNWN DISCO</span>
+        </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        {items.map(item => (
-          <motion.div 
-            key={item.title}
-            variants={itemVariants} // Each card animates in
-            className="bg-un-bg-card border border-un-border p-8 rounded-2xl text-left transition-all duration-300 hover:-translate-y-2 hover:border-un-purple"
-          >
-            <h3 className="text-2xl font-bold text-white mb-6">{item.title}</h3>
-            <p className="text-un-text-gray leading-relaxed">{item.desc}</p>
-          </motion.div>
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-un-border">
+          {items.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: index * 0.08,
+                ease: STUDIO_EASE,
+              }}
+              className={`py-8 md:px-8 first:md:pl-0 last:md:pr-0 border-b md:border-b-0 ${
+                index < 2 ? 'md:border-r border-un-border' : ''
+              }`}
+            >
+              <span className="font-mono text-xs text-un-purple-light block mb-4">
+                {item.num}
+              </span>
+              <h3 className="font-poster text-3xl text-white mb-3">
+                {item.title}
+              </h3>
+              <p className="text-un-text-gray-light leading-relaxed text-sm sm:text-base">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </motion.section>
-  )
+    </section>
+  );
 };
 
 export default WhyJoin;

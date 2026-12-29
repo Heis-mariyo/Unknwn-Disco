@@ -1,40 +1,46 @@
-import React from "react";
+'use client';
 
-// --- 5. "THE NAME" SECTION (Gradient Border Card) ---
+import React from 'react';
+import { motion } from 'framer-motion';
+import { STUDIO_EASE } from '@/components/animatons/MotionPrimitives';
+
 const TheName = () => {
   return (
-    <section className="py-20 px-[6%]">
-      {/* Gradient Border Wrapper */}
-      <div
-        className="p-[2px] rounded-3xl bg-gradient-to-r from-un-purple via-un-blue to-un-teal hover:border-un-purple hover:shadow-xl hover:shadow-un-purple/10 opacity-0 animate-fadeInUp"
-        style={{ animationDelay: "0.2s" }}
+    <section className="py-20 px-[5%] border-b border-un-border bg-un-bg-card">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, ease: STUDIO_EASE }}
+        className="max-w-[1440px] mx-auto"
       >
-        {/* Inner Dark Card */}
-        <div className="bg-un-bg-card rounded-[22px] p-12 md:p-20 text-center">
-          <h2 className="text-4xl font-bold mb-12 tracking-widest">
-            <span className="text-un-purple">THE</span>{" "}
-            <span className="text-un-teal">NAME</span>
-          </h2>
+        <span className="font-mono text-xs uppercase tracking-widest text-un-teal block mb-10">
+          03 // ETYMOLOGY
+        </span>
 
-          <div className="max-w-4xl mx-auto space-y-10 text-lg md:text-xl text-white leading-relaxed">
-            <p>
-              <strong className="text-white">UNKNWN</strong> represents the
-              undiscovered talent, the emerging voices, the creators who exist
-              in the shadows waiting to be seen.
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 border-y border-un-border py-12">
+          <div className="space-y-4">
+            <h3 className="font-poster text-6xl sm:text-7xl text-white">
+              UNKNWN
+            </h3>
+            <p className="font-editorial text-lg text-un-text-gray-light leading-relaxed max-w-md">
+              Represents the undiscovered talent, the emerging voices, the
+              creators who exist in the shadows waiting to be seen.
             </p>
-            <p>
-              <strong className="text-white">DISCO</strong> captures the
-              electric energy of creative expression — the lights, the movement,
-              the culture, the celebration of artistry in its purest form.
-            </p>
-            <p>
-              Together, <strong className="text-white">UNKNWN DISCO</strong> is
-              the space where the unseen becomes luminous. Where underground
-              meets mainstream. Where mystery meets celebration.
+          </div>
+
+          <div className="space-y-4 md:border-l md:border-un-border md:pl-12">
+            <h3 className="font-poster text-6xl sm:text-7xl text-un-teal">
+              DISCO
+            </h3>
+            <p className="font-editorial text-lg text-un-text-gray-light leading-relaxed max-w-md">
+              Captures the electric energy of creative expression—the lights,
+              the movement, the culture, the celebration of artistry in its
+              purest form.
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

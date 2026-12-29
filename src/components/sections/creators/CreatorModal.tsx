@@ -1,96 +1,103 @@
-// src/app/creators/components/CreatorModal.tsx
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
-// We will export the 'Creator' type from your page.tsx file
-import { Creator } from '../creators/AllCreators';
+import { motion } from 'framer-motion';
+import { Creator } from './AllCreators';
+import { STUDIO_EASE } from '@/components/animatons/MotionPrimitives';
 
 interface CreatorModalProps {
   creator: Creator;
   onClose: () => void;
 }
 
-// Animation variants for the modal
-const backdropVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-};
-
-const modalVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: { opacity: 1, scale: 1, transition: { delay: 0.1 } },
-  exit: { opacity: 0, scale: 0.9 },
-};
-
 export default function CreatorModal({ creator, onClose }: CreatorModalProps) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   return (
-    // The full-screen backdrop
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      onClick={onClose} // Click backdrop to close
-      variants={backdropVariants}
-      initial="hidden"
-      animate="visible"
-      exit="hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-un-bg/95 p-4"
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${creator.name} profile`}
     >
-      {/* The modal panel */}
       <motion.div
-        className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[#111] shadow-xl border border-un-border-ghost"
-        onClick={(e) => e.stopPropagation()} // Click modal to NOT close
-        variants={modalVariants}
+        className="relative w-full max-w-4xl overflow-hidden bg-un-bg-card border border-un-border-ghost"
+        onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 14 }}
+        transition={{ duration: 0.25, ease: STUDIO_EASE }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          {/* --- LEFT SIDE: IMAGE --- */}
-          <div className="relative h-64 w-full md:h-[500px]">
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          {/* LEFT: Portrait */}
+          <div className="relative h-72 w-full md:col-span-5 md:h-[520px] border-b md:border-b-0 md:border-r border-un-border">
             <Image
               src={creator.img}
               alt={creator.name}
-              layout="fill"
-              objectFit="cover"
+              fill
+              className="object-cover"
             />
           </div>
 
-          {/* --- RIGHT SIDE: CONTENT --- */}
-          <div className="flex flex-col p-8">
-            <h2 className="mb-2 text-3xl font-bold uppercase text-white">
-              {creator.name}
-            </h2>
-            <p className="mb-6 font-semibold uppercase text-un-teal tracking-wider">
-              {creator.role}
-            </p>
-            <p className="flex-grow text-un-text-gray-light leading-relaxed">
-              {creator.bio}
-            </p>
+          {/* RIGHT: Artist Dossier */}
+          <div className="flex flex-col justify-between p-8 md:p-10 md:col-span-7">
+            <div>
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest border-b border-un-border pb-3 mb-6">
+                <span className="text-un-purple-light">
+                  {creator.category} // DOSSIER
+                </span>
+                <span className="text-un-teal">{creator.role}</span>
+              </div>
 
-            {/* Your "Close" button, styled to match your site */}
-            <button
-              onClick={onClose}
-              className="mt-8 self-start rounded-full px-6 py-3 bg-transparent border-2 border-un-border-ghost text-un-text-gray hover:text-un-purple-light hover:bg-gradient-to-r from-un-purple to-un-blue hover:scale-[1.03] hover:shadow-md hover:shadow-un-purple/20"
-            >
-              CLOSE
-            </button>
+              <h2 className="font-poster text-4xl sm:text-5xl text-white tracking-wide mb-6">
+                {creator.name}
+              </h2>
+
+              <p className="font-editorial text-un-text-gray-light leading-relaxed text-base sm:text-lg">
+                {creator.bio}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-6 mt-8 border-t border-un-border">
+              <Link
+                href="/contact"
+                className="group inline-flex items-stretch border border-un-purple bg-un-purple text-white font-mono text-xs font-bold tracking-widest uppercase hover:bg-un-purple-light hover:border-un-purple-light hover:text-un-bg transition-colors"
+              >
+                <span className="px-5 py-3">COLLABORATE</span>
+                <span className="px-3.5 py-3 border-l border-white/25 group-hover:border-un-bg/25">
+                  ↗
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-3 border border-un-border-ghost font-mono text-xs font-bold tracking-widest text-un-text-gray hover:text-white hover:border-white transition-colors"
+              >
+                [ CLOSE ]
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* 'X' close button in the corner */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 text-gray-500 transition-colors hover:text-white"
+          aria-label="Close modal"
+          className="absolute right-4 top-4 px-2.5 py-1 bg-un-bg border border-un-border font-mono text-xs text-un-text-gray hover:text-white hover:border-white transition-colors"
         >
-          <svg
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          ESC ×
         </button>
       </motion.div>
     </motion.div>

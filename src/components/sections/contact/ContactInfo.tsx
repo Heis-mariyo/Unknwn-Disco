@@ -1,68 +1,58 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { EmailIcon, TwitterIcon, InstagramIcon, YoutubeIcon, MusicIcon } from "./ContactIcons";
+'use client';
 
-// --- 3. OTHER CONTACT INFO ---
+import React from 'react';
+import { motion } from 'framer-motion';
+import { STUDIO_EASE } from '@/components/animatons/MotionPrimitives';
+
 const ContactInfo = () => {
-  // Animation variants
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.1 } }
-  }
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  }
-
   return (
-    <motion.section 
-      className="py-16 px-[6%] max-w-4xl mx-auto space-y-6"
-      initial="hidden"
-      whileInView="visible"
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      variants={containerVariants}
+      transition={{ duration: 0.5, delay: 0.08, ease: STUDIO_EASE }}
+      className="lg:border-l lg:border-un-border lg:pl-12 divide-y divide-un-border border-y border-un-border"
     >
-      {/* Email */}
-      <motion.div variants={itemVariants} className="bg-un-bg-card border border-un-border rounded-2xl p-8 flex items-center gap-6">
-        <div className="w-16 h-16 rounded-full bg-un-purple-bg border border-un-purple-border flex-shrink-0 flex items-center justify-center">
-          <EmailIcon />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold text-white mb-1">EMAIL</h3>
-          <p className="text-un-text-gray-light text-lg hover:text-un-teal transition-colors">
-            <a href="mailto:hello@unknwndisco.com">hello@unknwndisco.com</a>
-          </p>
-        </div>
-      </motion.div>
+      <div className="py-7">
+        <h3 className="font-mono text-[11px] uppercase tracking-widest text-un-teal mb-2">
+          DIRECT EMAIL
+        </h3>
+        <a
+          href="mailto:hello@unknwndisco.com"
+          className="font-editorial text-2xl font-bold text-white hover:text-un-teal transition-colors"
+        >
+          hello@unknwndisco.com ↗
+        </a>
+      </div>
 
-      {/* Follow Us */}
-      <motion.div variants={itemVariants} className="bg-un-bg-card border border-un-border rounded-2xl p-8">
-        <h3 className="text-xl font-bold text-white mb-6">FOLLOW US</h3>
-        <div className="flex gap-4">
-          <a href="#" className="w-12 h-12 rounded-full border border-un-border-ghost flex items-center justify-center text-un-text-gray hover:text-white hover:border-white transition-all">
-            <TwitterIcon />
-          </a>
-          <a href="#" className="w-12 h-12 rounded-full border border-un-border-ghost flex items-center justify-center text-un-text-gray hover:text-white hover:border-white transition-all">
-            <InstagramIcon />
-          </a>
-          <a href="#" className="w-12 h-12 rounded-full border border-un-border-ghost flex items-center justify-center text-un-text-gray hover:text-white hover:border-white transition-all">
-            <YoutubeIcon />
-          </a>
-          <a href="#" className="w-12 h-12 rounded-full border border-un-border-ghost flex items-center justify-center text-un-text-gray hover:text-white hover:border-white transition-all">
-            <MusicIcon />
-          </a>
+      <div className="py-7">
+        <h3 className="font-mono text-[11px] uppercase tracking-widest text-un-purple-light mb-4">
+          SOCIAL CHANNELS
+        </h3>
+        <div className="flex flex-wrap gap-2">
+          {['TWITTER', 'INSTAGRAM', 'YOUTUBE', 'SOUNDCLOUD'].map((ch) => (
+            <a
+              key={ch}
+              href="#"
+              className="px-3.5 py-2 border border-un-border font-mono text-xs text-un-text-gray-light hover:bg-un-teal hover:text-un-bg hover:border-un-teal transition-colors"
+            >
+              {ch} ↗
+            </a>
+          ))}
         </div>
-      </motion.div>
+      </div>
 
-      {/* Response Time */}
-      <motion.div variants={itemVariants} className="bg-un-bg-card border border-un-border rounded-2xl p-8">
-        <h3 className="text-xl font-bold text-white mb-3">RESPONSE TIME</h3>
-        <p className="text-un-text-gray-light text-lg">
-          We typically respond to all inquiries within 24-48 hours during business days.
+      <div className="py-7">
+        <h3 className="font-mono text-[11px] uppercase tracking-widest text-un-teal mb-2">
+          RESPONSE WINDOW
+        </h3>
+        <p className="font-editorial text-base text-un-text-gray-light leading-relaxed">
+          We typically respond to all inquiries within 24–48 hours during
+          business days.
         </p>
-      </motion.div>
-    </motion.section>
-  )
+      </div>
+    </motion.div>
+  );
 };
 
 export default ContactInfo;
